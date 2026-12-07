@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      MODEL_PATH: ${MODEL_PATH:-}
+    volumes:
+      - ./models:/srv/models:ro
+  app:
+    build: .
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports: ["8501:8501"]
+    environment:
+      REPURCHASE_SOURCE: ${REPURCHASE_SOURCE:-synthetic}
+      APP_LANG: ${APP_LANG:-en}
